@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beleška | Beleške</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/notes">Beleške</a>
+  <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="ghost">Odjavi se</button></form>
+</header>
+<main class="sheet">
+  <p><a href="/notes">Nazad na sve beleške</a></p>
+  <h1>{{title}}</h1>
+  <p class="body">{{content}}</p>
+  <p class="error" role="alert">{{error}}</p>
+  <details>
+    <summary>Izmeni belešku</summary>
+    <form method="post" action="/notes/{{id}}/edit">
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      <label for="title">Naslov</label>
+      <input id="title" name="title" value="{{title}}" maxlength="100" required>
+      <label for="content">Tekst</label>
+      <textarea id="content" name="content" rows="8" maxlength="2000" required>{{content}}</textarea>
+      <button>Sačuvaj izmene</button>
+    </form>
+  </details>
+  <details>
+    <summary>Obriši belešku</summary>
+    <form method="post" action="/notes/{{id}}/delete">
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      <p>Brisanje je trajno.</p>
+      <button class="danger">Obriši trajno</button>
+    </form>
+  </details>
+</main>
+</body>
+</html>

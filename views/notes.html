@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moje beleške | Beleške</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/notes">Beleške</a>
+  <form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="ghost">Odjavi se</button></form>
+</header>
+<main class="sheet">
+  <h1>Moje beleške</h1>
+  <p class="error" role="alert">{{error}}</p>
+  <form method="post" action="/notes">
+    <input type="hidden" name="_csrf" value="{{csrfToken}}">
+    <label for="title">Naslov</label>
+    <input id="title" name="title" maxlength="100" required>
+    <label for="content">Tekst</label>
+    <textarea id="content" name="content" rows="5" maxlength="2000" required></textarea>
+    <button>Sačuvaj belešku</button>
+  </form>
+  <ul class="notes"><!--items-->
+    <!-- ponoviti <li> za svaku belešku -->
+    <li><a href="/notes/{{id}}">{{title}}</a></li>
+  </ul>
+</main>
+</body>
+</html>

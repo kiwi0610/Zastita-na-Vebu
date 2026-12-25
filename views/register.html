@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registracija | Beleške</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="sheet narrow">
+  <h1>Registracija</h1>
+  <p class="error" role="alert">{{error}}</p>
+  <form method="post" action="/register">
+    <label for="email">E-pošta</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="password">Lozinka</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+    <small>Od 8 do 72 karaktera.</small>
+    <button>Napravi nalog</button>
+  </form>
+  <p>Već imaš nalog? <a href="/login">Prijavi se</a></p>
+</main>
+</body>
+</html>
