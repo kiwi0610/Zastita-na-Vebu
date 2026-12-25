@@ -90,5 +90,6 @@ auth.post("/logout", csrfCheck, (req, res) => {
   db.prepare("DELETE FROM refresh_tokens WHERE token_hash = ?").run(hashToken(req.cookies.refresh ?? ""));
   res.clearCookie("access");
   res.clearCookie("refresh");
+  res.clearCookie("csrf");
   res.redirect("/login");
 });
