@@ -6,7 +6,11 @@ export function csrfSetup(req: Request, res: Response, next: NextFunction) {
   let token = req.cookies.csrf;
   if (!token) {
     token = randomBytes(32).toString("hex");
-    res.cookie("csrf", token, { httpOnly: true, sameSite: "strict" });
+        res.cookie("csrf", token, {
+          httpOnly: true,
+          sameSite: "strict",
+          secure: process.env.ORIGIN?.startsWith("https"),
+        });
   }
   res.locals.csrfToken = token;
   next();

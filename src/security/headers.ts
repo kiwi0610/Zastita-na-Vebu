@@ -4,7 +4,10 @@ import helmet from "helmet";
 export const headers = helmet({
   contentSecurityPolicy: { directives: { 
     scriptSrc: ["'self'"], 
-    frameAncestors: ["'none'"] } },
+    frameAncestors: ["'none'"],
+    styleSrc: ["'self'"],
+    defaultSrc:"'none'",
+  } },
   referrerPolicy: { policy: "same-origin" },
   xFrameOptions: { action: "deny" },
 });

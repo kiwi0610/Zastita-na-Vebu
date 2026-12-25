@@ -14,6 +14,7 @@ export const auth = Router();
 
 auth.get("/login", (req, res) => void res.send(render("login")));
 auth.get("/register", (req, res) => void res.send(render("register")));
+auth.get("/", (req, res) => void res.send(render("home")));
 
 auth.post("/register", registerRules, async (req: Request, res: Response) => {
   const errors = validationResult(req);
@@ -75,7 +76,12 @@ auth.get("/refresh", (req, res) => {
   if (!row) return void res.redirect("/login");
 
   const access = jwt.sign({ userId: row.user_id }, process.env.JWT_SECRET!, { expiresIn: "15m" });
-  res.cookie("access", access, { httpOnly: true, sameSite: "strict", maxAge: 15 * 60 * 1000 });
+  res.cookie("access", access, { 
+    httpOnly: true, 
+    sameSite: "strict", 
+    maxAge: 15 * 60 * 1000,
+    secure: process.env.ORIGIN?.startsWith("https"), 
+  });
   res.redirect("/notes");
 });
 
