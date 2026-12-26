@@ -60,7 +60,7 @@ auth.post("/login", loginLimit, loginRules, async (req: Request, res: Response) 
   );
 
   // HttpOnly: JavaScript ne može da pročita kolačić; SameSite: ne šalje se sa tuđih sajtova
-  const options = { httpOnly: true, sameSite: "strict" } as const;
+  const options = { httpOnly: true, sameSite: "strict", secure: process.env.ORIGIN?.startsWith("https") } as const;
   res.cookie("access", access, { ...options, maxAge: 15 * 60 * 1000 });
   res.cookie("refresh", refresh, { ...options, maxAge: week });
   res.redirect("/notes");
